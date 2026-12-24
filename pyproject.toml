@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "tianji-mahjong"
-version = "0.2.0"
+version = "0.2.1"
 description = "C++17 Guiyang Catch-Chicken Mahjong engine, Headless JSON protocol, and Multi-LLM duplicate arena"
 readme = "README.en.md"
 requires-python = ">=3.10"
