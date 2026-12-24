@@ -1,6 +1,11 @@
 # TianJi Infra — C++17 Guiyang Mahjong Engine, Headless JSON Protocol & Multi-LLM Arena
 
-[中文](README.md) | [Engine Rulebook](docs/guiyang_rules.en.md)
+[![CI](https://github.com/halfgodxzc/TianJi_Infra/actions/workflows/ci.yml/badge.svg)](https://github.com/halfgodxzc/TianJi_Infra/actions/workflows/ci.yml)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)](#quickstart)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](#quickstart)
+
+[中文](README.md) | [Engine Rulebook](docs/guiyang_rules.en.md) | [Changelog](CHANGELOG.md) | [Contributing](CONTRIBUTING.md)
 
 **TianJi Infra** is a pure, lightweight open-source infrastructure for **AI agents, LLM reasoning benchmarks, and imperfect-information game research**. It provides:
 

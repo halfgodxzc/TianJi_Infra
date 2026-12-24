@@ -1,6 +1,11 @@
 # TianJi Infra（天机 · 贵阳捉鸡麻将引擎与多 LLM 对战基础设施）
 
-[English](README.en.md) | [引擎精确规则书](docs/guiyang_rules.md)
+[![CI](https://github.com/halfgodxzc/TianJi_Infra/actions/workflows/ci.yml/badge.svg)](https://github.com/halfgodxzc/TianJi_Infra/actions/workflows/ci.yml)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)](#快速开始)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](#快速开始)
+
+[English](README.en.md) | [引擎精确规则书](docs/guiyang_rules.md) | [更新日志](CHANGELOG.md) | [贡献指南](CONTRIBUTING.md)
 
 **TianJi Infra** 是一套面向 **AI Agent / 大模型评测 / 强化学习环境研究** 的纯基础设施开源项目，包含：
 

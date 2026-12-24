@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to **TianJi_Infra** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-24
+
+### Added
+- **C++17 Core Engine (`libgy`)**: Complete 4-player zero-sum Guiyang Catch-Chicken Mahjong (贵阳捉鸡麻将) rules, shanten/effective-draw/agari algorithms, 5-category zero-sum ledger (hu, chicken, responsibility chicken, bean, cha-jiao), partial-observation & action encoders, and `pybind11` `_gymj` bindings.
+- **23 C++ Unit Test Suites**: Full coverage of agari, shanten, effective draws, flush progress, wall, arena, scoring, chicken attribution, beans, round settlement, and encoders.
+- **Headless LLM Protocol (`gymj.headless`)**:
+  - Strictly partial-observation self-contained JSON snapshots (~2.3 KB/step) with Just-in-Time risk/action tags (`CHONGFENG_CANDIDATE`, `CAPTURE_RESPONSIBILITY_CHICKEN`, `WIN_HAND`, `DECLARE_READY_LOCK`).
+  - Auto-generated engine-accurate System Prompt rulebook (`python -m gymj.headless rules`).
+  - Stateless `<1 KB` deterministic replay CLI (`new` / `act`) and interactive JSONL streaming (`play`).
+- **Multi-LLM Duplicate Arena (`gymj.headless arena`)**:
+  - Zero-dependency pure-stdlib OpenAI-compatible HTTP client (`OpenAICompatPlayer`) with robust JSON parsing, retry, safe fallback, and latency/token accounting.
+  - 4-way duplicate seat rotation per wall seed, concurrent tables (`--workers`), Markdown/JSON leaderboards, and full JSONL replay traces.
+  - Pluggable `ArenaPlayer` interface, built-in `ShantenTeacher` / `RandomPlayer` baselines, and 12 Python unit tests.
+- **Documentation & Licensing**: Bilingual `README.md` / `README.en.md`, exact engine rulebooks (`docs/guiyang_rules.md` / `.en.md`), GitHub Actions CI, and `MIT + NO CLAUDE License (MITNC-1.0)`.
