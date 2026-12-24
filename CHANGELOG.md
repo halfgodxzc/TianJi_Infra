@@ -5,6 +5,14 @@ All notable changes to **TianJi_Infra** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-24
+
+### Added
+- **Single-Tile Hand Rule (`DanZhang`, 3 fan / 15 pts)**: Added C++ scoring (`FanType::DanZhang`, `HuFeatures::is_single_tile`), Python bindings (`FanType.DAN_ZHANG`), unit tests, and bilingual rulebook documentation for four-meld hands leaving a single concealed tile before winning.
+
+### Changed
+- Rewrote `README.md` and `README.en.md` in a plain, restrained engineering style with clearer problem framing relative to Riichi Mahjong environments.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
