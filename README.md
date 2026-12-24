@@ -81,12 +81,26 @@ flowchart LR
 
 ## 快速开始
 
-### 1. 环境要求
+### 方式一：直接安装预编译包（无需 C++ 编译器）
+```bash
+pip install tianji-mahjong
+# 或使用 uv 直接运行
+uvx tianji-mahjong rules --tile-format zh --assist basic
+```
+
+安装为 Agent Skill（支持 `SKILL.md` 规范的 AI 工具）：
+```bash
+npx skills add halfgodxzc/TianJi_Infra
+```
+
+### 方式二：从源码编译（含全量 C++ 单元测试）
+
+#### 1. 环境要求
 - C++17 编译器（GCC 9+ / Clang 10+ / MSVC 2022）
 - CMake 3.20+
 - Python 3.10+ 与 `pybind11`（仅编译 C++ 扩展时使用，运行期无额外第三方依赖）
 
-### 2. 编译与测试
+#### 2. 编译与测试
 
 **Linux / macOS：**
 ```bash

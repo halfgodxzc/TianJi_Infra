@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(GYMJ_BUILD_PYTHON "Build Python bindings" OFF)
+option(GYMJ_BUILD_TESTS "Build C++ unit tests" ON)
 option(GYMJ_BUILD_BENCHMARKS "Build standalone benchmarks" OFF)
 
 add_library(gymj_libgy
@@ -38,9 +39,11 @@ add_library(gymj_libgy
     libgy/src/rl/privileged_state_encoder.cpp
 )
 
+if(GYMJ_BUILD_TESTS)
 add_executable(gymj_chicken_attribution_tests tests/chicken_attribution_test.cpp)
 target_link_libraries(gymj_chicken_attribution_tests PRIVATE gymj_libgy)
 add_test(NAME gymj_chicken_attribution_tests COMMAND gymj_chicken_attribution_tests)
+endif()
 
 set_target_properties(gymj_libgy PROPERTIES
     POSITION_INDEPENDENT_CODE ON
@@ -58,6 +61,7 @@ if(MSVC)
     target_compile_options(gymj_libgy PUBLIC /EHsc)
 endif()
 
+if(GYMJ_BUILD_TESTS)
 add_executable(gymj_basic_tests
     tests/basic_agari_test.cpp
 )
@@ -213,6 +217,7 @@ add_test(NAME gymj_bean_scoring_tests COMMAND gymj_bean_scoring_tests)
 add_test(NAME gymj_round_settlement_tests COMMAND gymj_round_settlement_tests)
 add_test(NAME gymj_game_tests COMMAND gymj_game_tests)
 add_test(NAME gymj_text_log_tests COMMAND gymj_text_log_tests)
+endif()
 
 if(GYMJ_BUILD_BENCHMARKS)
     add_executable(gymj_effective_draws_benchmark
@@ -241,7 +246,7 @@ if(GYMJ_BUILD_PYTHON)
 
     target_link_libraries(_gymj PRIVATE gymj_libgy)
 
-    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         target_compile_options(_gymj PRIVATE -O0 -fno-lto --param=ggc-min-expand=10 --param=ggc-min-heapsize=32768)
     endif()
 
@@ -254,6 +259,11 @@ if(GYMJ_BUILD_PYTHON)
         RUNTIME_OUTPUT_DIRECTORY_DEBUG ${GYMJ_PYTHON_OUTPUT_DIRECTORY}
     )
 
+    if(SKBUILD)
+        install(TARGETS _gymj DESTINATION gymj)
+    endif()
+
+    if(GYMJ_BUILD_TESTS)
     add_test(
         NAME gymj_python_headless_tests
         COMMAND
@@ -264,4 +274,5 @@ if(GYMJ_BUILD_PYTHON)
             -p "test_headless*.py"
             -v
     )
+    endif()
 endif()

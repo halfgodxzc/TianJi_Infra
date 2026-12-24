@@ -50,7 +50,19 @@ These sample sizes are small and are not intended as a definitive strength ranki
 
 ## Quickstart
 
-### 1. Build & Run Tests
+### Option 1: Install Prebuilt Wheel (No C++ Compiler Required)
+```bash
+pip install tianji-mahjong
+# Or run directly with uv
+uvx tianji-mahjong rules --tile-format zh --assist basic
+```
+
+Install as an Agent Skill:
+```bash
+npx skills add halfgodxzc/TianJi_Infra
+```
+
+### Option 2: Build from Source & Run Full Tests
 ```bash
 pip install -r requirements.txt
 PYBIND11_DIR=$(python -m pybind11 --cmakedir)

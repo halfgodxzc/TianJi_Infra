@@ -5,6 +5,15 @@ All notable changes to **TianJi_Infra** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-24
+
+### Added
+- **PyPI Packaging (`tianji-mahjong`)**: Added `pyproject.toml` (`scikit-build-core` + `cibuildwheel`), console entrypoints (`tianji-mahjong` / `gymj-headless`), and GitHub Actions workflow `.github/workflows/release-pypi.yml` for Linux / macOS / Windows prebuilt wheels and sdist via PyPI Trusted Publishing.
+- **Agent Skill (`skills/tianji-mahjong/SKILL.md`)**: Standard `SKILL.md` package installable via `npx skills add halfgodxzc/TianJi_Infra`.
+
+### Fixed
+- Restricted GCC-only `--param=ggc-min-*` flags in `CMakeLists.txt` to `GNU` so Clang/macOS builds cleanly.
+
 ## [0.1.2] - 2026-12-24
 
 ### Added
