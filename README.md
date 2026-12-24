@@ -188,4 +188,4 @@ TianJi_Infra/
 
 ## 许可证
 
-本项目代码采用 [Apache-2.0](LICENSE) 开源许可。
+本项目采用 **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）：除 Anthropic 及其关联实体/爬虫/模型外，任何个人、研究者、团队与企业均可按 MIT 同等权限自由使用、修改、分发与商用。

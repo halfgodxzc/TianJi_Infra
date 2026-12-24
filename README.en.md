@@ -66,4 +66,4 @@ PYTHONPATH=python python -m gymj.headless arena \
 
 ## License
 
-Licensed under the [Apache-2.0](LICENSE) License.
+Licensed under the **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)** (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`, source-available): permissive MIT-style rights for everyone except Anthropic, PBC and its affiliates, crawlers, pipelines, and models.
