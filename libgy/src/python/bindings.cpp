@@ -570,6 +570,7 @@ void bind_scoring(py::module_& module) {
         .value("SU_GUA_DOU", GYMJ::FanType::SuGuaDou)
         .value("QI_DUI", GYMJ::FanType::QiDui)
         .value("QING_YI_SE", GYMJ::FanType::QingYiSe)
+        .value("DAN_ZHANG", GYMJ::FanType::DanZhang)
         .value("QING_DAN_DIAO", GYMJ::FanType::QingDanDiao)
         .value("LONG_QI_DUI", GYMJ::FanType::LongQiDui)
         .value("DI_LONG", GYMJ::FanType::DiLong)
@@ -589,6 +590,10 @@ void bind_scoring(py::module_& module) {
         .def_readwrite(
             "is_single_wait",
             &GYMJ::HuFeatures::is_single_wait
+        )
+        .def_readwrite(
+            "is_single_tile",
+            &GYMJ::HuFeatures::is_single_tile
         )
         .def_readwrite("ready_kind", &GYMJ::HuFeatures::ready_kind)
         .def_property(

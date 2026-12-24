@@ -16,11 +16,12 @@ void add_item(
 }
 
 bool has_dadui_component(const HuFeatures& features) {
-    return features.pattern == HuPattern::AllTriplets;
+    return features.pattern == HuPattern::AllTriplets ||
+           features.is_single_tile;
 }
 
 bool has_qing_component(const HuFeatures& features) {
-    return features.is_flush;
+    return features.is_flush || features.is_single_tile;
 }
 
 void validate(const HuFeatures& features) {
@@ -28,6 +29,7 @@ void validate(const HuFeatures& features) {
         const bool incompatible =
             features.pattern != HuPattern::Standard ||
             features.is_flush ||
+            features.is_single_tile ||
             features.ready_kind != ReadyKind::None ||
             features.timing != HuTiming::Normal ||
             features.special != SpecialHu::None;
@@ -38,7 +40,7 @@ void validate(const HuFeatures& features) {
         }
     }
 
-    if (features.is_single_wait &&
+    if ((features.is_single_wait || features.is_single_tile) &&
         features.pattern != HuPattern::Standard &&
         features.pattern != HuPattern::AllTriplets) {
         throw std::invalid_argument(
@@ -48,11 +50,21 @@ void validate(const HuFeatures& features) {
 }
 
 void add_shape_fan(const HuFeatures& features, HuScore& score) {
-    if (features.is_flush && features.is_single_wait) {
+    if (features.is_flush &&
+        (features.is_single_wait || features.is_single_tile)) {
         add_item(
             score,
             FanType::QingDanDiao,
             6,
+            score.shape_fan
+        );
+        return;
+    }
+    if (features.is_single_tile) {
+        add_item(
+            score,
+            FanType::DanZhang,
+            3,
             score.shape_fan
         );
         return;

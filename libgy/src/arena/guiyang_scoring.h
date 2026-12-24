@@ -51,6 +51,7 @@ enum class FanType : uint8_t {
     SuGuaDou,
     QiDui,
     QingYiSe,
+    DanZhang,
     QingDanDiao,
     LongQiDui,
     DiLong,
@@ -68,6 +69,7 @@ struct HuFeatures {
     HuPattern pattern = HuPattern::Standard;
     bool is_flush = false;
     bool is_single_wait = false;
+    bool is_single_tile = false;
     ReadyKind ready_kind = ReadyKind::None;
     bool is_su_gua_dou = false;
     HuTiming timing = HuTiming::Normal;

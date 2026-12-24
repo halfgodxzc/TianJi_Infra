@@ -39,6 +39,30 @@ void test_complete_shape_table() {
     assert_score(score(HuPattern::AllTriplets), 2);
     assert_score(score(HuPattern::SevenPairs), 3);
     assert_score(score(HuPattern::Standard, true), 3);
+    {
+        HuFeatures single_tile;
+        single_tile.pattern = HuPattern::AllTriplets;
+        single_tile.is_single_tile = true;
+        single_tile.is_single_wait = true;
+        const auto st_score = GuiyangScoring::calculate(single_tile);
+        assert_score(st_score, 3);
+        assert(st_score.items.size() == 1);
+        assert(st_score.items.front().type == FanType::DanZhang);
+
+        single_tile.is_flush = true;
+        assert_score(GuiyangScoring::calculate(single_tile), 6);
+
+        single_tile.is_flush = false;
+        single_tile.special = SpecialHu::QiangGang;
+        assert_score(GuiyangScoring::calculate(single_tile), 3);
+
+        single_tile.special = SpecialHu::GangKai;
+        assert_score(GuiyangScoring::calculate(single_tile), 3);
+
+        single_tile.special = SpecialHu::None;
+        single_tile.ready_kind = ReadyKind::BaoTing;
+        assert_score(GuiyangScoring::calculate(single_tile), 6);
+    }
     assert_score(score(HuPattern::AllTriplets, true), 5);
     assert_score(score(HuPattern::DiLong), 6);
     assert_score(score(HuPattern::DragonSevenPairs), 6);

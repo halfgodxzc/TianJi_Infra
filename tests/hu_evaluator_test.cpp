@@ -247,6 +247,46 @@ void test_tsumo_uses_the_already_drawn_tile() {
     assert(!invalid.legal);
 }
 
+void test_four_melds_single_tile_counts_as_three_fan_and_flush_six_fan() {
+    using namespace GYMJ;
+
+    PlayerState mixed(0);
+    mixed.melds[0].push_back({MeldType::Pon, Tile{0}, 1});
+    mixed.melds[0].push_back({MeldType::Pon, Tile{9}, 2});
+    mixed.melds[0].push_back({MeldType::Pon, Tile{18}, 3});
+    mixed.melds[0].push_back({MeldType::Pon, Tile{19}, 1});
+    add_tiles(mixed.tehai, {22});
+
+    const auto mixed_eval = HuEvaluator::evaluate(
+        mixed,
+        context_for(HuMethod::Ron, 22)
+    );
+    assert(mixed_eval.shape_complete);
+    assert(mixed_eval.legal);
+    assert(mixed_eval.best_candidate() != nullptr);
+    assert(mixed_eval.best_candidate()->features.is_single_tile);
+    assert(mixed_eval.best_candidate()->score.total_fan == 3);
+    assert(mixed_eval.best_candidate()->score.hu_points == 15);
+
+    PlayerState flush_single(0);
+    flush_single.melds[0].push_back({MeldType::Pon, Tile{0}, 1});
+    flush_single.melds[0].push_back({MeldType::Pon, Tile{1}, 2});
+    flush_single.melds[0].push_back({MeldType::Pon, Tile{2}, 3});
+    flush_single.melds[0].push_back({MeldType::Pon, Tile{3}, 1});
+    add_tiles(flush_single.tehai, {8});
+
+    const auto flush_eval = HuEvaluator::evaluate(
+        flush_single,
+        context_for(HuMethod::Ron, 8)
+    );
+    assert(flush_eval.shape_complete);
+    assert(flush_eval.legal);
+    assert(flush_eval.best_candidate() != nullptr);
+    assert(flush_eval.best_candidate()->features.is_single_tile);
+    assert(flush_eval.best_candidate()->score.total_fan == 6);
+    assert(flush_eval.best_candidate()->score.hu_points == 30);
+}
+
 } // namespace
 
 int main() {
@@ -258,5 +298,6 @@ int main() {
     test_ordinary_ron_needs_passport_but_qianggang_does_not();
     test_bean_allows_ordinary_ron();
     test_tsumo_uses_the_already_drawn_tile();
+    test_four_melds_single_tile_counts_as_three_fan_and_flush_six_fan();
     return 0;
 }

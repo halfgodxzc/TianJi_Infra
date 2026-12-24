@@ -63,6 +63,7 @@ Each **fan** is worth **5 points per payer**. Fan are added, not doubled. For a 
 | All Triplets (大对子) | Four triplets or declared kongs and a pair; no sequences | 2 | 10 |
 | Seven Pairs (七对) | No declared sets; four identical tiles may count as two pairs | 3 | 15 |
 | Flush (清一色) | A standard hand entirely in one suit, including declared sets | 3 | 15 |
+| Single-tile hand (单张) | Four declared sets (pungs/kongs) leaving exactly one concealed tile before winning; non-flush | 3 | 15 |
 | Flush All Triplets | All Triplets in one suit | 5 | 25 |
 | Dragon Seven Pairs (龙七对) | Seven Pairs with at least one group of four identical tiles; further groups do not add fan | 6 | 30 |
 | Earth Dragon (地龙) | Exactly one exposed pung and five concealed pairs before winning; win on the fourth copy of the pung tile | 6 | 30 |
@@ -72,15 +73,15 @@ Each **fan** is worth **5 points per payer**. Fan are added, not doubled. For a 
 | Flush Earth Dragon | Earth Dragon in one suit | 9 | 45 |
 | Chicken-free plain hand (素瓜豆) | An otherwise 1-fan plain hand with no chickens after the reveal | 2 | 10 |
 
-Use the highest-scoring valid interpretation; do not add alternative interpretations. The plain-hand fan is a fallback, not an automatic starting point. For All Triplets, four undeclared identical tiles cannot count as three while ignoring the fourth. A single-wait flush does **not** require four exposed sets: an edge or inside wait also qualifies if it is the only winning kind. Its 6 fan replace the flush and triplet pattern scores.
+Use the highest-scoring valid interpretation; do not add alternative interpretations. The plain-hand fan is a fallback, not an automatic starting point. For All Triplets, four undeclared identical tiles cannot count as three while ignoring the fourth. A single-tile hand (four declared sets with one concealed tile left) counts at the 3-fan flush tier, replacing All Triplets' 2 fan (or scoring 6 fan as a single-wait flush if all in one suit). A single-wait flush does **not** require four exposed sets: an edge or inside wait also qualifies if it is the only winning kind. Its 6 fan replace the flush and triplet pattern scores.
 
 | Winning circumstance | Extra fan |
 | --- | ---: |
 | Heavenly hand (天胡): dealer wins on the opening 14th tile | +9 |
 | Earthly hand (地胡): non-dealer wins on their first normal draw without having discarded, punged, or konged; no declaration required | +6 |
 | Opening ready / first-discard ready | +5 / +3 respectively |
-| Win on a kong replacement draw (杠开), or on a hot discard (热炮) | +2 unless scored as All Triplets |
-| Rob an added kong (抢杠), or win on a declared player's discard (杀报) | +3 unless already a flush; these two bonuses do not stack with each other |
+| Win on a kong replacement draw (杠开), or on a hot discard (热炮) | +2 unless scored as All Triplets or Single-tile hand |
+| Rob an added kong (抢杠), or win on a declared player's discard (杀报) | +3 unless already a flush or Single-tile hand; these two bonuses do not stack with each other |
 
 For example, first-discard ready plus All Triplets scores 5 fan. Opening ready plus winning a plain, non-flush hand on a declared player's discard scores 8 fan. A dealer's opening win with an ordinary multiple-wait flush scores 12 fan: 9 for timing and 3 for the flush.
 

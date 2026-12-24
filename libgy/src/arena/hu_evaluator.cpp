@@ -79,6 +79,18 @@ bool is_single_wait(
     return waits.size() == 1 && waits.front() == hu_tile;
 }
 
+bool is_single_tile_hand(
+    const HandCounts& hand_before_hu,
+    int meld_count
+) {
+    if (meld_count != 4) return false;
+    int tile_count = 0;
+    for (uint8_t count : hand_before_hu) {
+        tile_count += count;
+    }
+    return tile_count == 1;
+}
+
 SpecialHu effective_special(const HuContext& context) {
     if (context.method == HuMethod::QiangGang) {
         return context.special | SpecialHu::QiangGang;
@@ -90,12 +102,14 @@ HuFeatures make_features(
     HuPattern pattern,
     bool is_flush,
     bool single_wait,
+    bool single_tile,
     const HuContext& context
 ) {
     HuFeatures features;
     features.pattern = pattern;
     features.is_flush = is_flush;
     features.is_single_wait = single_wait;
+    features.is_single_tile = single_tile;
     features.ready_kind = context.hu_player_ready_kind;
     features.timing = context.timing;
     features.special = effective_special(context);
@@ -147,7 +161,8 @@ bool has_big_hand_candidate(const HuEvaluation& result) {
         result.candidates.end(),
         [](const HuCandidate& candidate) {
             return candidate.features.pattern != HuPattern::Standard ||
-                   candidate.features.is_flush;
+                   candidate.features.is_flush ||
+                   candidate.features.is_single_tile;
         }
     );
 }
@@ -212,6 +227,10 @@ HuEvaluation HuEvaluator::evaluate(
         meld_count,
         context.hu_tile
     );
+    const bool single_tile = standard && is_single_tile_hand(
+        hand_before_hu,
+        meld_count
+    );
 
     if (standard) {
         add_candidate(
@@ -220,6 +239,7 @@ HuEvaluation HuEvaluator::evaluate(
                 HuPattern::Standard,
                 flush,
                 single_wait,
+                single_tile,
                 context
             )
         );
@@ -231,6 +251,7 @@ HuEvaluation HuEvaluator::evaluate(
                 HuPattern::AllTriplets,
                 flush,
                 single_wait,
+                single_tile,
                 context
             )
         );
@@ -238,7 +259,7 @@ HuEvaluation HuEvaluator::evaluate(
     if (seven_pairs) {
         add_candidate(
             result,
-            make_features(HuPattern::SevenPairs, flush, false, context)
+            make_features(HuPattern::SevenPairs, flush, false, false, context)
         );
         if (has_concealed_quad(completed_hand)) {
             add_candidate(
@@ -246,6 +267,7 @@ HuEvaluation HuEvaluator::evaluate(
                 make_features(
                     HuPattern::DragonSevenPairs,
                     flush,
+                    false,
                     false,
                     context
                 )
@@ -255,7 +277,7 @@ HuEvaluation HuEvaluator::evaluate(
     if (is_di_long(hand_before_hu, melds, context.hu_tile)) {
         add_candidate(
             result,
-            make_features(HuPattern::DiLong, flush, false, context)
+            make_features(HuPattern::DiLong, flush, false, false, context)
         );
     }
 

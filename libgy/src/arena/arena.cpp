@@ -87,6 +87,7 @@ const char* fan_type_name(FanType type) {
         case FanType::SuGuaDou: return "SuGuaDou";
         case FanType::QiDui: return "QiDui";
         case FanType::QingYiSe: return "QingYiSe";
+        case FanType::DanZhang: return "DanZhang";
         case FanType::QingDanDiao: return "QingDanDiao";
         case FanType::LongQiDui: return "LongQiDui";
         case FanType::DiLong: return "DiLong";
