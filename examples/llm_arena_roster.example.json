@@ -1,0 +1,40 @@
+{
+  "players": [
+    {
+      "name": "DeepSeek-Flash-A",
+      "type": "openai_compat",
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "temperature": 0.2,
+      "max_tokens": 4096,
+      "timeout": 120.0,
+      "max_retries": 2,
+      "extra_body": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "ShantenTeacher-A",
+      "type": "teacher"
+    },
+    {
+      "name": "DeepSeek-Flash-B",
+      "type": "openai_compat",
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "temperature": 0.2,
+      "max_tokens": 4096,
+      "timeout": 120.0,
+      "max_retries": 2,
+      "extra_body": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "ShantenTeacher-B",
+      "type": "teacher"
+    }
+  ]
+}

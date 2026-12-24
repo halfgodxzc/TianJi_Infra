@@ -1,0 +1,3 @@
+# Build-time dependency for compiling the C++17 pybind11 extension (_gymj).
+# Runtime Headless CLI and Multi-LLM Arena use Python standard library only (zero third-party HTTP/ML deps).
+pybind11>=2.11
