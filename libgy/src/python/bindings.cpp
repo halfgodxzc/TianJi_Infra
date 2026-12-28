@@ -657,7 +657,8 @@ void bind_scoring(py::module_& module) {
         .def_readonly(
             "points_per_payer",
             &GYMJ::BeanItem::points_per_payer
-        );
+        )
+        .def_readonly("is_burned", &GYMJ::BeanItem::is_burned);
 
     py::class_<GYMJ::BeanResult>(module, "BeanResult")
         .def_readonly("items", &GYMJ::BeanResult::items)

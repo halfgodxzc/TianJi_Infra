@@ -118,7 +118,7 @@ Example: A is ready with 2 chicken points. B is not ready with 4 points in expos
 
 Even in the last case, the caller still owes other ready players for the chickens in the exposed set.
 
-**Burning chickens (烧鸡).** If someone wins on your first discard after any completed kong, only **your own** chicken total is canceled, whether it would have been positive or negative. You still pay other players' positive chicken totals. Separate responsibility payments still apply.
+**Burning chickens and kongs (烧鸡烧杠).** If someone wins on your first discard after any completed kong (hot cannon / 热炮), **all of your own** chicken points and **all of your own** kong bean payments for that round are canceled (zeroed out), whether they would have been positive or negative. You still pay other players' positive chicken totals and kong beans, and separate responsibility payments still apply.
 
 **Who owns the winning tile?** A self-drawn tile counts once. On a discard win, the tile counts for the winner instead of the discarder. On a robbed kong, the original pung stays with its owner, but the fourth tile counts for the winner. If two players win on the same 8 Dots, **each winner** counts an 8 Dots for chicken scoring.
 

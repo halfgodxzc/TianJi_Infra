@@ -108,6 +108,32 @@ void test_exhaustive_draw_penalizes_only_non_jiao_kans() {
     assert_deltas(zero_result, {0, 0, 0, 0});
 }
 
+void test_burned_player_beans_are_not_settled() {
+    using namespace GYMJ;
+    auto players = make_players();
+    players[0].melds[0].push_back({MeldType::AnKan, Tile{1}, 0});
+    players[0].melds[0].push_back({MeldType::Kakan, Tile{2}, 1});
+    players[0].melds[0].push_back({MeldType::Daiminkan, Tile{3}, 2});
+    players[1].melds[0].push_back({MeldType::AnKan, Tile{4}, 1});
+
+    std::array<bool, PLAYER_COUNT> burned{true, false, false, false};
+
+    std::array<bool, PLAYER_COUNT> is_jiao{true, true, false, false};
+    auto result = BeanScoring::calculate(players, is_jiao, burned);
+    assert(result.items.size() == 4);
+    assert(result.items[0].is_burned);
+    assert(result.items[1].is_burned);
+    assert(result.items[2].is_burned);
+    assert(!result.items[3].is_burned);
+    assert(result.ledger.transfers().size() == 3);
+    assert_deltas(result, {-5, 15, -5, -5});
+
+    is_jiao[0] = false;
+    result = BeanScoring::calculate(players, is_jiao, burned);
+    assert(result.ledger.transfers().size() == 3);
+    assert_deltas(result, {-5, 15, -5, -5});
+}
+
 } // namespace
 
 int main() {
@@ -116,5 +142,6 @@ int main() {
     test_daiminkan_only_settles_with_its_source();
     test_beans_accumulate_and_pon_is_ignored();
     test_exhaustive_draw_penalizes_only_non_jiao_kans();
+    test_burned_player_beans_are_not_settled();
     return 0;
 }

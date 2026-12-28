@@ -951,9 +951,14 @@ void Arena::prepare_hu_settlement(
         hu_settlements.push_back(std::move(hu));
     }
 
+    std::array<bool, PLAYER_COUNT> burned_players{};
+    if (result_.is_hot_cannon && result_.fangpao_player < PLAYER_COUNT) {
+        burned_players[result_.fangpao_player] = true;
+    }
     const BeanResult beans = BeanScoring::calculate(
         players_,
-        jiao_states()
+        jiao_states(),
+        burned_players
     );
     round_settlement_ = RoundSettlementCalculator::calculate(
         result_,

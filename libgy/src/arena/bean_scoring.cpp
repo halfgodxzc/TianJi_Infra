@@ -82,7 +82,8 @@ void settle_given_bean(BeanResult& result, const BeanItem& item) {
 
 BeanResult BeanScoring::calculate(
     const std::array<PlayerState, PLAYER_COUNT>& players,
-    const std::array<bool, PLAYER_COUNT>& is_jiao
+    const std::array<bool, PLAYER_COUNT>& is_jiao,
+    const std::array<bool, PLAYER_COUNT>& burned_players
 ) {
     BeanResult result;
     for (uint8_t owner = 0; owner < PLAYER_COUNT; ++owner) {
@@ -92,6 +93,7 @@ BeanResult BeanScoring::calculate(
             );
         }
 
+        const bool owner_burned = burned_players[owner];
         for (const auto& meld : players[owner].melds[0]) {
             if (meld.type == MeldType::Pon) continue;
 
@@ -103,8 +105,10 @@ BeanResult BeanScoring::calculate(
                 meld.tile,
                 is_jiao[owner],
                 BEAN_POINTS,
+                owner_burned,
             };
             result.items.push_back(item);
+            if (owner_burned) continue;
 
             if (kind == BeanKind::Daiminkan) {
                 settle_given_bean(result, item);

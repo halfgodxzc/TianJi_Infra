@@ -23,6 +23,7 @@ struct BeanItem {
     Tile tile{255};
     bool owner_is_jiao = false;
     int points_per_payer = BEAN_POINTS;
+    bool is_burned = false;
 };
 
 struct BeanResult {
@@ -34,7 +35,8 @@ class BeanScoring {
 public:
     static BeanResult calculate(
         const std::array<PlayerState, PLAYER_COUNT>& players,
-        const std::array<bool, PLAYER_COUNT>& is_jiao
+        const std::array<bool, PLAYER_COUNT>& is_jiao,
+        const std::array<bool, PLAYER_COUNT>& burned_players = {}
     );
 
     static BeanResult calculate_exhaustive_draw(

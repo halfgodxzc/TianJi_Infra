@@ -628,8 +628,10 @@ void test_last_replacement_draw_allows_repao_and_settles_reverse_bean() {
            GYMJ::BeanKind::AnKan);
     assert(round_settlement.beans.items.front().owner == 0);
     assert(!round_settlement.beans.items.front().owner_is_jiao);
+    assert(round_settlement.beans.items.front().is_burned);
+    assert(round_settlement.beans.ledger.transfers().empty());
     assert((round_settlement.ledger.score_deltas() ==
-            std::array<int, GYMJ::PLAYER_COUNT>{-40, 30, 5, 5}));
+            std::array<int, GYMJ::PLAYER_COUNT>{-25, 25, 0, 0}));
     assert(round_settlement.ledger.net_total() == 0);
 }
 
@@ -817,8 +819,10 @@ void test_repao_burns_only_source_chickens_and_settles_all_players() {
     assert(settlement.beans.items.front().kind == GYMJ::BeanKind::AnKan);
     assert(settlement.beans.items.front().owner == 0);
     assert(settlement.beans.items.front().owner_is_jiao);
+    assert(settlement.beans.items.front().is_burned);
+    assert(settlement.beans.ledger.transfers().empty());
     assert((settlement.ledger.score_deltas() ==
-            std::array<int, GYMJ::PLAYER_COUNT>{5, 5, -5, -5}));
+            std::array<int, GYMJ::PLAYER_COUNT>{-10, 10, 0, 0}));
     assert(settlement.ledger.net_total() == 0);
 }
 
