@@ -5,6 +5,11 @@ All notable changes to **TianJi_Infra** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-29
+
+### Fixed
+- **Hot-Cannon Kong Bean Burn (`热炮烧鸡烧杠`)**: When a player deals into a hot cannon (first discard after a completed kong), all of that player's kong bean payments (`AnKan` / `Kakan` / `Daiminkan`) for the round are now burned (zeroed out, neither collected nor reverse-paid) alongside their chickens. Added `BeanItem.is_burned` in C++ & Python bindings, unit tests (`bean_scoring_test`, `arena_test`), and updated bilingual rules & headless LLM prompt docs.
+
 ## [0.2.1] - 2026-12-24
 
 ### Fixed
