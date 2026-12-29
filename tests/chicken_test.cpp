@@ -372,6 +372,19 @@ void test_hot_cannon_burns_only_the_source_players_chickens() {
     assert(result.player(0).total_points == 0);
     assert(!result.player(1).is_burned);
     assert(result.player(1).total_points == 2);
+
+    // If burned player has NO jiao, their exposed/discarded chickens remain negative
+    // so they still pay jiao players.
+    players[0].kawa[0].push_back(Tile{YAO_JI_TILE_ID});
+    context.is_jiao[0] = false;
+    const auto non_jiao_result = ChickenResolver::resolve(
+        make_snapshot(players),
+        context
+    );
+    assert(non_jiao_result.player(0).is_burned);
+    assert(!non_jiao_result.player(0).is_jiao);
+    assert(non_jiao_result.player(0).raw_total_points == -2);
+    assert(non_jiao_result.player(0).total_points == -2);
 }
 
 void test_responsibility_chicken_keeps_normal_meld_count_and_adds_extra() {

@@ -168,8 +168,10 @@ void settle_chickens(
             for (uint8_t recipient = 0;
                  recipient < PLAYER_COUNT;
                  ++recipient) {
+                const auto& recipient_result = chicken.player(recipient);
                 if (recipient == owner ||
-                    !chicken.player(recipient).is_jiao) {
+                    !recipient_result.is_jiao ||
+                    recipient_result.is_burned) {
                     continue;
                 }
                 ledger.transfer(
@@ -208,14 +210,16 @@ void settle_chickens(
             continue;
         }
         if (owner.is_jiao) {
-            ledger.transfer(
-                ScoreCategory::ResponsibilityChicken,
-                responsibility.source_player,
-                responsibility.owner_player,
-                responsibility.points,
-                responsibility.tile
-            );
-        } else if (source.is_jiao) {
+            if (!owner.is_burned) {
+                ledger.transfer(
+                    ScoreCategory::ResponsibilityChicken,
+                    responsibility.source_player,
+                    responsibility.owner_player,
+                    responsibility.points,
+                    responsibility.tile
+                );
+            }
+        } else if (source.is_jiao && !source.is_burned) {
             ledger.transfer(
                 ScoreCategory::ResponsibilityChicken,
                 responsibility.owner_player,

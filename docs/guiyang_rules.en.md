@@ -112,26 +112,31 @@ Example: A is ready with 2 chicken points. B is not ready with 4 points in expos
 
 | Caller | Discarder | Extra payment |
 | --- | --- | --- |
-| Ready | Either | Discarder pays caller |
-| Not ready | Ready | Caller pays discarder |
-| Not ready | Not ready | Neither pays the other |
+| Ready (and not burned) | Either | Discarder pays caller |
+| Not ready | Ready (and not burned) | Caller pays discarder |
+| Otherwise | Otherwise | Neither pays the other |
 
-Even in the last case, the caller still owes other ready players for the chickens in the exposed set.
+Even in the last case, the caller still owes other ready (and unburned) players for the chickens in the exposed set.
 
-**Burning chickens and kongs (烧鸡烧杠).** If someone wins on your first discard after any completed kong (hot cannon / 热炮), **all of your own** chicken points and **all of your own** kong bean payments for that round are canceled (zeroed out), whether they would have been positive or negative. You still pay other players' positive chicken totals and kong beans, and separate responsibility payments still apply.
+**Burning chickens and kongs (烧鸡烧杠).** If someone wins on your first discard after any completed kong (hot cannon / 热炮), settlement depends on whether you are ready:
+
+- **Hot-cannon discarder is ready:** All of your own chicken points (fixed, revealed, charging, and responsibility gains) and all of your own kong beans are burned (zeroed out); you also **cannot receive** reversed chickens, responsibility chickens, or reversed kong beans from non-ready opponents.
+- **Hot-cannon discarder is not ready:** You are not exempt from penalties — you must still pay your exposed/discarded chickens and your kong beans to ready (and unburned) opponents.
+
+Other players' chickens and kongs are not burned, and you still pay other ready (unburned) players' positive chickens and kongs.
 
 **Who owns the winning tile?** A self-drawn tile counts once. On a discard win, the tile counts for the winner instead of the discarder. On a robbed kong, the original pung stays with its owner, but the fourth tile counts for the winner. If two players win on the same 8 Dots, **each winner** counts an 8 Dots for chicken scoring.
 
 ## Kong payments (豆分)
 
-Kong payments, called *beans*, are settled only when someone wins, not when the kong is declared. Each payment is 5 points, regardless of gold chickens.
+Kong payments, called *beans*, are settled only when someone wins (plus non-ready kong penalties on exhaustive draws), not when the kong is declared. Each payment is 5 points, regardless of gold chickens.
 
-| Completed kong | Kong maker is ready | Kong maker is not ready |
+| Completed kong | Kong maker is ready (and not burned) | Kong maker is not ready |
 | --- | --- | --- |
-| Concealed or added | Each of the other three pays the maker 5 | Maker pays each of the other three 5 |
-| Open, claimed from a discard | Discarder pays the maker 5 | Maker pays the discarder 5 |
+| Concealed or added | Each of the other three pays the maker 5 | Maker pays 5 to each ready (and unburned) opponent |
+| Open, claimed from a discard | Discarder pays the maker 5 | Maker pays 5 to the discarder if the discarder is ready (and not burned) |
 
-Unlike negative chicken payments, a reversed bean payment does not require the recipient to be ready. A robbed kong earns no bean.
+Reversed bean payments go only to ready (and unburned) recipients, matching reversed chicken payments. A robbed kong earns no bean.
 
 ## If nobody wins: checking ready hands (查叫)
 

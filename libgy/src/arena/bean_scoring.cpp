@@ -31,7 +31,12 @@ BeanKind kind_for(MeldType type) {
     throw std::logic_error("pon is not a bean");
 }
 
-void settle_self_drawn_bean(BeanResult& result, const BeanItem& item) {
+void settle_self_drawn_bean(
+    BeanResult& result,
+    const BeanItem& item,
+    const std::array<bool, PLAYER_COUNT>& is_jiao,
+    const std::array<bool, PLAYER_COUNT>& burned_players
+) {
     const ScoreCategory category = category_for(item.kind);
     for (uint8_t other = 0; other < PLAYER_COUNT; ++other) {
         if (other == item.owner) continue;
@@ -43,7 +48,7 @@ void settle_self_drawn_bean(BeanResult& result, const BeanItem& item) {
                 item.points_per_payer,
                 item.tile
             );
-        } else {
+        } else if (is_jiao[other] && !burned_players[other]) {
             result.ledger.transfer(
                 category,
                 item.owner,
@@ -55,7 +60,12 @@ void settle_self_drawn_bean(BeanResult& result, const BeanItem& item) {
     }
 }
 
-void settle_given_bean(BeanResult& result, const BeanItem& item) {
+void settle_given_bean(
+    BeanResult& result,
+    const BeanItem& item,
+    const std::array<bool, PLAYER_COUNT>& is_jiao,
+    const std::array<bool, PLAYER_COUNT>& burned_players
+) {
     if (item.source >= PLAYER_COUNT || item.source == item.owner) {
         throw std::invalid_argument("daiminkan source is invalid");
     }
@@ -67,7 +77,7 @@ void settle_given_bean(BeanResult& result, const BeanItem& item) {
             item.points_per_payer,
             item.tile
         );
-    } else {
+    } else if (is_jiao[item.source] && !burned_players[item.source]) {
         result.ledger.transfer(
             ScoreCategory::DaiminkanBean,
             item.owner,
@@ -93,7 +103,7 @@ BeanResult BeanScoring::calculate(
             );
         }
 
-        const bool owner_burned = burned_players[owner];
+        const bool owner_burned_to_zero = burned_players[owner] && is_jiao[owner];
         for (const auto& meld : players[owner].melds[0]) {
             if (meld.type == MeldType::Pon) continue;
 
@@ -105,15 +115,15 @@ BeanResult BeanScoring::calculate(
                 meld.tile,
                 is_jiao[owner],
                 BEAN_POINTS,
-                owner_burned,
+                owner_burned_to_zero,
             };
             result.items.push_back(item);
-            if (owner_burned) continue;
+            if (owner_burned_to_zero) continue;
 
             if (kind == BeanKind::Daiminkan) {
-                settle_given_bean(result, item);
+                settle_given_bean(result, item, is_jiao, burned_players);
             } else {
-                settle_self_drawn_bean(result, item);
+                settle_self_drawn_bean(result, item, is_jiao, burned_players);
             }
         }
     }

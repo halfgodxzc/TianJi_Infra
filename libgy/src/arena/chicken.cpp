@@ -245,7 +245,7 @@ ChickenResult ChickenResolver::resolve(
             );
         }
 
-        if (player_result.is_burned) {
+        if (player_result.is_burned && player_result.is_jiao) {
             player_result.total_points = 0;
         }
     }

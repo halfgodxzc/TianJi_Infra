@@ -396,6 +396,77 @@ void test_exhaustive_draw_penalizes_non_jiao_chickens_and_beans_only() {
             std::array<int, PLAYER_COUNT>{32, 27, -44, -15}));
 }
 
+void test_hot_cannon_burned_jiao_cannot_receive_reverse_or_responsibility() {
+    using namespace GYMJ;
+
+    RoundResult round;
+    round.reason = RoundEndReason::Ron;
+    round.hu_players = {1};
+    round.fangpao_player = 0;
+    round.is_hot_cannon = true;
+    round.hu_tile = Tile{2};
+
+    auto chicken = make_chicken_result();
+    // P0 is jiao & burned by hot cannon; P1 is jiao (winner); P2/P3 not jiao.
+    chicken.players[0].is_jiao = true;
+    chicken.players[0].is_burned = true;
+    chicken.players[0].total_points = 0;
+    chicken.players[1].is_jiao = true;
+    chicken.players[2].total_points = -4; // reverse chicken -> pays ONLY P1, NOT burned P0
+    // Responsibility: P0 (jiao, burned) called P3's YaoJi -> P0 cannot collect!
+    chicken.responsibility_chickens.push_back({3, 0, Tile{18}, false, 5});
+    // Responsibility: P2 (not jiao) called P0's BaTong -> P0 is burned, so P0 cannot receive reverse!
+    chicken.responsibility_chickens.push_back({0, 2, Tile{16}, false, 5});
+    // Responsibility: P2 (not jiao) called P1's YaoJi -> P1 is jiao & not burned, so P2 pays P1 5!
+    chicken.responsibility_chickens.push_back({1, 2, Tile{18}, false, 5});
+
+    const auto result = RoundSettlementCalculator::calculate(
+        round,
+        {hu_settlement(1, 10)},
+        {},
+        chicken,
+        BeanResult{}
+    );
+    // Hu: P0 -10, P1 +10
+    // P2 reverse chicken (-4): P2 -4, P1 +4 (burned P0 gets 0)
+    // Responsibility: only P2 -> P1 (+5/-5)
+    assert((result.ledger.score_deltas() ==
+            std::array<int, PLAYER_COUNT>{-10, 19, -9, 0}));
+    assert(result.ledger.net_total() == 0);
+}
+
+void test_hot_cannon_burned_non_jiao_still_pays_reverse_chickens() {
+    using namespace GYMJ;
+
+    RoundResult round;
+    round.reason = RoundEndReason::Ron;
+    round.hu_players = {1};
+    round.fangpao_player = 0;
+    round.is_hot_cannon = true;
+    round.hu_tile = Tile{2};
+
+    auto chicken = make_chicken_result();
+    // P0 is NOT jiao & burned, with -5 exposed chicken -> must still pay jiao P1 & P3.
+    chicken.players[0].is_jiao = false;
+    chicken.players[0].is_burned = true;
+    chicken.players[0].total_points = -5;
+    chicken.players[1].is_jiao = true;
+    chicken.players[3].is_jiao = true;
+
+    const auto result = RoundSettlementCalculator::calculate(
+        round,
+        {hu_settlement(1, 10)},
+        {},
+        chicken,
+        BeanResult{}
+    );
+    // Hu: P0 -10, P1 +10
+    // P0 reverse chicken (-5): P0 pays 5 to P1 and 5 to P3 (-10)
+    assert((result.ledger.score_deltas() ==
+            std::array<int, PLAYER_COUNT>{-20, 15, 0, 5}));
+    assert(result.ledger.net_total() == 0);
+}
+
 } // namespace
 
 int main() {
@@ -405,6 +476,8 @@ int main() {
     test_no_jiao_public_chicken_only_pays_jiao_players();
     test_exhaustive_draw_charges_only_non_jiao_players();
     test_exhaustive_draw_penalizes_non_jiao_chickens_and_beans_only();
+    test_hot_cannon_burned_jiao_cannot_receive_reverse_or_responsibility();
+    test_hot_cannon_burned_non_jiao_still_pays_reverse_chickens();
     test_cha_jiao_uses_highest_scoring_wait();
     test_cha_jiao_rejects_impossible_fifth_copy_wait();
     test_cha_jiao_rejects_invalid_concealed_tile_count();

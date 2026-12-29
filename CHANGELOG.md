@@ -5,6 +5,15 @@ All notable changes to **TianJi_Infra** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-29
+
+### Fixed
+- **Hot-Cannon Settlement & Non-Jiao Kong Penalty (`热炮分有叫/没叫结算 + 没叫包杠只赔有叫`)**:
+  - **Hot-cannon discarder with jiao (`有叫点热炮`)**: burns all of their own chickens (including responsibility chicken gains) and kongs (`AnKan` / `Kakan` / `Daiminkan`), and **cannot receive** reversed chickens, reversed responsibility chickens, or reversed kongs from non-jiao opponents.
+  - **Hot-cannon discarder without jiao (`没叫点热炮`)**: is NOT exempt from penalties — still pays their exposed/discarded chickens and their kongs (`AnKan` / `Kakan` / `Daiminkan`) to ready (and unburned) opponents.
+  - **Non-jiao kong penalty (`没叫包杠`)**: reversed kong bean payments now go **only to ready (and unburned) recipients**, consistent with reversed chickens and exhaustive-draw settlement.
+  - Updated C++ engine (`chicken.cpp`, `bean_scoring.cpp`, `round_settlement.cpp`, `chicken_attribution.cpp`), unit tests, bilingual rulebooks, and headless LLM rules prompt.
+
 ## [0.2.2] - 2026-12-29
 
 ### Fixed

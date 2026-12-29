@@ -75,7 +75,7 @@ void attribute_chicken_settlement(
         const auto& chicken = *settlement.chicken;
         if (!discard.was_called) {
             const auto& owner = chicken.player(discard.actor);
-            if (owner.is_burned) continue;
+            if (owner.is_burned && owner.is_jiao) continue;
             const auto expected = discard.tile.id == YAO_JI_TILE_ID
                 ? ChickenKind::ChongfengYaoJi : ChickenKind::ChongfengBaTong;
             for (const auto& item : owner.items) {
@@ -126,7 +126,7 @@ void attribute_chicken_settlement(
             if (!event.applied || event.action.type != ActionType::Pon ||
                 !ChickenResolver::is_fixed_chicken(event.action.tile)) continue;
             const auto& owner = settlement.chicken->player(event.action.actor);
-            if (owner.is_burned) continue;
+            if (owner.is_burned && owner.is_jiao) continue;
             for (const auto& item : owner.items) {
                 if (item.tile != event.action.tile || item.counts.melds < TILES_PER_MELD ||
                     (item.kind != ChickenKind::YaoJi && item.kind != ChickenKind::BaTong)) {

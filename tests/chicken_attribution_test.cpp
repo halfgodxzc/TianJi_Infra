@@ -132,8 +132,8 @@ void test_burned_and_daiminkan() {
     f.discard(0, Tile{YAO_JI_TILE_ID}, 1);
     f.context.burned_players[1] = true;
     auto result = f.settle();
-    // Preserve current engine semantics: burn zeroes ordinary chickens, not responsibility.
-    assert((totals(result) == std::array<int, 4>{-5, 5, 0, 0}));
+    // Burned jiao player cannot collect ordinary chickens or responsibility chickens.
+    assert((totals(result) == std::array<int, 4>{0, 0, 0, 0}));
     Fixture g;
     g.discard(0, Tile{YAO_JI_TILE_ID}, 1, ActionType::Daiminkan);
     result = g.settle();

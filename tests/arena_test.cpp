@@ -548,7 +548,7 @@ void test_qing_qidui_ron_settles_only_with_discarder() {
 
 void test_last_replacement_draw_allows_repao_and_settles_reverse_bean() {
     std::array<std::vector<uint8_t>, 4> hands;
-    hands[0] = {0, 0, 0, 26};
+    hands[0] = {0, 0, 0, 26, 7, 8, 9, 10, 12, 13, 15, 19, 21};
     hands[1] = {
         1, 1,
         2, 2,
@@ -558,6 +558,8 @@ void test_last_replacement_draw_allows_repao_and_settles_reverse_bean() {
         6, 6,
         26,
     };
+    hands[2] = {8, 10, 12, 13, 15, 17, 19, 21, 22, 24, 24, 25, 25};
+    hands[3] = {7, 7, 7, 9, 9, 9, 11, 11, 11, 14, 14, 14, 20};
     auto tiles = scripted_wall(hands, {0});
     tiles.resize(54);
 
@@ -628,10 +630,10 @@ void test_last_replacement_draw_allows_repao_and_settles_reverse_bean() {
            GYMJ::BeanKind::AnKan);
     assert(round_settlement.beans.items.front().owner == 0);
     assert(!round_settlement.beans.items.front().owner_is_jiao);
-    assert(round_settlement.beans.items.front().is_burned);
-    assert(round_settlement.beans.ledger.transfers().empty());
+    assert(!round_settlement.beans.items.front().is_burned);
+    assert(round_settlement.beans.ledger.transfers().size() == 2);
     assert((round_settlement.ledger.score_deltas() ==
-            std::array<int, GYMJ::PLAYER_COUNT>{-25, 25, 0, 0}));
+            std::array<int, GYMJ::PLAYER_COUNT>{-35, 30, 0, 5}));
     assert(round_settlement.ledger.net_total() == 0);
 }
 
